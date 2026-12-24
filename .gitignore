@@ -21,6 +21,9 @@
 /storage/*.key
 /storage/pail
 /vendor
+/storage/framework/views/
+.env.bak
+.env.normal
 _ide_helper.php
 Homestead.json
 Homestead.yaml

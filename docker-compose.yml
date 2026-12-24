@@ -1,0 +1,51 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: cmms-app:latest
+    container_name: cmms_app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    environment:
+      - DB_CONNECTION=pgsql
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_DATABASE=cmms
+      - DB_USERNAME=cmms_user
+      - DB_PASSWORD=cmms_pass
+      - VESSEL_NAME=Training Vessel Seri Ilmu
+      - TIMEZONE=Asia/Kuala_Lumpur
+      - APP_URL=http://localhost:8000
+    ports:
+      - "8000:80"
+
+  db:
+    image: postgres:15-alpine
+    container_name: cmms_db
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=cmms
+      - POSTGRES_USER=cmms_user
+      - POSTGRES_PASSWORD=cmms_pass
+      - PGDATA=/var/lib/postgresql/data
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: cmms_tunnel
+    restart: unless-stopped
+    command: ["tunnel", "--url", "http://app:80"]
+    depends_on:
+      - app
+    volumes:
+      - cloudflare_data:/root/.cloudflared
+
+volumes:
+  postgres_data:
+  cloudflare_data:
