@@ -20,9 +20,9 @@
             <div class="card-body">
                 <div class="stat-info">
                     <h3>{{ $activeMaintenancePlans->count() }}</h3>
-                    <p>Active Plans</p>
+                    <p>Active Maintenance Plans</p>
                 </div>
-                <div class="stat-icon bg-success bg-opacity-10 text-success">
+                <div class="stat-icon bg-teal bg-opacity-10 text-teal">
                     <i class="fa fa-calendar-check"></i>
                 </div>
             </div>
@@ -48,7 +48,7 @@
                     <h3>{{ $submittedWorkOrders }}</h3>
                     <p>Submitted for Approval</p>
                 </div>
-                <div class="stat-icon bg-info bg-opacity-10 text-info">
+                <div class="stat-icon bg-gold bg-opacity-10 text-gold">
                     <i class="fa fa-hourglass-half"></i>
                 </div>
             </div>
@@ -89,9 +89,6 @@
                 <i class="fa fa-box me-2"></i>Asset Status
             </div>
             <div class="card-body">
-                @php
-                    $allAssets = App\Models\Asset::all();
-                @endphp
                 <div class="d-flex justify-between mb-2">
                     <span class="text-muted small">Total Assets</span>
                     <span class="badge bg-primary">{{ $allAssets->count() }}</span>
@@ -176,7 +173,7 @@
                                             @elseif($wo->state === 'submitted') bg-warning text-dark
                                             @elseif($wo->state === 'closed') bg-success
                                             @endif
-                                       ">{{ ucfirst(str_replace('_', ' ', $wo->state)) }}</span>
+                                        ">{{ ucfirst(str_replace('_', ' ', $wo->state)) }}</span>
                                     </td>
                                     <td>{{ $wo->technician->name ?? 'Unassigned' }}</td>
                                 </tr>
@@ -225,7 +222,7 @@
                                             @elseif($status === 'NO_BASELINE') bg-secondary
                                             @else bg-info
                                             @endif
-                                       ">{{ $status }}</span>
+                                        ">{{ $status }}</span>
                                     </td>
                                 </tr>
                             @empty

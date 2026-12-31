@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'SHIPYARD CMMS' }} - Shipyard CMMS</title>
+    <title>{{ $title ?? 'Shipyard CMMS' }} | Training Vessel Seri Ilmu</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -11,22 +11,24 @@
     <style>
         :root {
             --navy: #1a3c6e;
-            --navy-dark: #0f2545;
-            --navy-light: #2d4a77;
-            --accent: #e87d2f;
-            --accent-dark: #c96a24;
-            --light: #f8f9fa;
-            --gray: #6c757d;
-            --gray-light: #e9ecef;
-            --success: #28a745;
-            --warning: #ffc107;
-            --danger: #dc3545;
+            --navy-dark: #0f2f40;
+            --navy-light: #1e3a5f;
+            --teal: #2a7f8f;
+            --teal-light: #3a9fa8;
+            --gold: #c9a84c;
+            --gold-subtle: #e8c56d;
+            --light: #f0f4f7;
+            --gray: #8892a4;
+            --gray-light: #e4e8ec;
+            --success: #2a7f8f;
+            --warning: #c9a84c;
+            --danger: #e76f51;
             --info: #17a2b8;
-            --text-dark: #212529;
-            --text-muted: #6c757d;
-            --border: #dee2e6;
-            --shadow-sm: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
-            --shadow: 0 1rem 3rem rgba(0,0,0,0.175);
+            --text-dark: #1a3c6e;
+            --text-muted: #667085;
+            --border: #d0d8e0;
+            --shadow-sm: 0 0.125rem 0.25rem rgba(0,0,0,0.05);
+            --shadow: 0 1rem 3rem rgba(0,0,0,0.125);
         }
 
         * {
@@ -603,7 +605,7 @@
     <nav class="top-nav">
         <div class="nav-brand">
             <i class="fa fa-ship"></i>
-            <span>SHIPYARD CMMS</span>
+            <span>Shipyard CMMS</span>
         </div>
         <h1 class="page-title">{{ $pageTitle ?? 'Dashboard' }}</h1>
         <div class="nav-user">
@@ -623,7 +625,7 @@
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
         <a href="{{ route('dashboard') }}" class="sidebar-brand {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-            <i class="fa fa-ship"></i> SHIPYARD CMMS
+            <i class="fa fa-ship"></i> Shipyard CMMS
         </a>
 
         <nav class="sidebar-nav">

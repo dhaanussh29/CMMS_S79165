@@ -22,7 +22,7 @@
                     <h3>{{ App\Models\MaintenancePlan::where('is_active', true)->count() }}</h3>
                     <p>Active Plans</p>
                 </div>
-                <div class="stat-icon bg-success bg-opacity-10 text-success">
+                <div class="stat-icon bg-teal bg-opacity-10 text-teal">
                     <i class="fa fa-calendar-check"></i>
                 </div>
             </div>
@@ -48,7 +48,7 @@
                     <h3>{{ App\Models\WorkOrder::where('state', 'submitted')->count() }}</h3>
                     <p>Submitted WO</p>
                 </div>
-                <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+                <div class="stat-icon bg-gold bg-opacity-10 text-gold">
                     <i class="fa fa-hourglass-half"></i>
                 </div>
             </div>
@@ -154,7 +154,7 @@
                         @endforeach
                     </ul>
                 @else
-                    <p class="text-muted small mb-0">All items adequately stocked</p>
+                    <p class="text-success">All items adequately stocked</p>
                 @endif
 
                 @php
@@ -168,7 +168,7 @@
                         @endforeach
                     </ul>
                 @else
-                    <p class="text-muted small mb-0">All items adequately stocked</p>
+                    <p class="text-success">All items adequately stocked</p>
                 @endif
             </div>
         </div>

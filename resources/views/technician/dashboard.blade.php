@@ -9,7 +9,7 @@
                     <h3>{{ $workOrders->count() }}</h3>
                     <p>My Work Orders</p>
                 </div>
-                <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+                <div class="stat-icon bg-teal bg-opacity-10 text-teal">
                     <i class="fa fa-clipboard-list"></i>
                 </div>
             </div>
@@ -48,7 +48,7 @@
                     <h3>{{ $workOrders->where('state', 'submitted')->count() }}</h3>
                     <p>Pending Submission</p>
                 </div>
-                <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+                <div class="stat-icon bg-gold bg-opacity-10 text-gold">
                     <i class="fa fa-hourglass-end"></i>
                 </div>
             </div>
@@ -57,28 +57,28 @@
 </div>
 
 @if(session('success'))
-    <div class="alert alert-success alert-dismissible fade show">
-        {{ session('success') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
+<div class="alert alert-success alert-dismissible fade show">
+    {{ session('success') }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
 @endif
 
 @if(session('error'))
-    <div class="alert alert-danger alert-dismissible fade show">
-        {{ session('error') }}
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
+<div class="alert alert-danger alert-dismissible fade show">
+    {{ session('error') }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
 @endif
 
 @if($errors->any())
-    <div class="alert alert-danger alert-dismissible fade show">
-        <ul class="mb-0">
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
+<div class="alert alert-danger alert-dismissible fade show">
+    <ul class="mb-0">
+        @foreach($errors->all() as $error)
+            <li>{{ $error }}</li>
+        @endforeach
+    </ul>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
 @endif
 
 <div class="row mb-4">
