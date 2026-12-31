@@ -95,6 +95,24 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware('role:viewer')->group(function () {
         Route::get('/viewer/dashboard', [HomeController::class, 'viewerDashboard'])->name('viewer.dashboard');
     });
+
+    // System Administrator routes
+    Route::middleware('role:system_administrator')->group(function () {
+        // Administrator dashboard
+        Route::get('/admin/dashboard', [HomeController::class, 'adminDashboard'])->name('admin.dashboard');
+
+        // User management routes
+        Route::get('/admin/users', [HomeController::class, 'adminUsers'])->name('admin.users');
+        Route::get('/admin/users/create', [HomeController::class, 'adminUserCreate'])->name('admin.user-create');
+        Route::post('/admin/users', [HomeController::class, 'adminUserStore'])->name('admin.user-store');
+        Route::get('/admin/users/{user}/edit', [HomeController::class, 'adminUserEdit'])->name('admin.user-edit');
+        Route::put('/admin/users/{user}', [HomeController::class, 'adminUserUpdate'])->name('admin.user-update');
+        Route::post('/admin/users/{user}/toggle', [HomeController::class, 'adminUserToggle'])->name('admin.user-toggle');
+        Route::post('/admin/users/{user}/reset-password', [HomeController::class, 'adminUserResetPassword'])->name('admin.user-reset-password');
+
+        // Activity monitoring
+        Route::get('/admin/activity', [HomeController::class, 'adminActivity'])->name('admin.activity');
+    });
 });
 
 // Home route

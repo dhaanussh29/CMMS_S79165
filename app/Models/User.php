@@ -78,6 +78,30 @@ class User extends Authenticatable
     }
 
     /**
+     * Check if user has the system administrator role.
+     */
+    public function isSystemAdministrator(): bool
+    {
+        return $this->role === 'system_administrator';
+    }
+
+    /**
+     * Check if user cannot access administrator functions.
+     */
+    public function cannotAccessAdmin(): bool
+    {
+        return ! $this->isSystemAdministrator();
+    }
+
+    /**
+     * Check if user is in a operational role (not administrator).
+     */
+    public function isOperationalRole(): bool
+    {
+        return $this->role !== 'system_administrator';
+    }
+
+    /**
      * Check if user can approve/close work orders.
      */
     public function canApprove(): bool
